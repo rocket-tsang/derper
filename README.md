@@ -7,10 +7,6 @@ Because certificate checks are turned off, use this build only in controlled env
 
 ## Get Started
 
-> 1-click deployment with Sealos:
->
-> [![](https://sealos.io/Deploy-on-Sealos.svg)](https://sealos.io/products/app-store/derper)
-
 The container ships with sensible defaults and auto-generates a 2‑year self-signed cert when `DERP_CERT_MODE=manual` (default) and no cert exists.
 
 ### Quick start (self-signed)
@@ -26,7 +22,7 @@ docker run -d \
   -e DERP_VERIFY_CLIENTS="false" \
   -e DERP_CERT_DIR=/cert \
   -v $(pwd)/cert:/cert \
-  ghcr.io/yangchuansheng/derper:v1.90.6
+  ghcr.io/rocket-tsang/derper:v1.106.4
 ```
 
 - Ports: `443/tcp` for DERP, `3478/udp` for STUN (disable via `DERP_STUN=false`).
@@ -37,7 +33,7 @@ docker run -d \
 ```yaml
 services:
   derper:
-    image: ghcr.io/yangchuansheng/derper:v1.90.6
+    image: ghcr.io/rocket-tsang/derper:v1.106.4
     container_name: derper
     ports:
       - "12345:12345/tcp"
