@@ -17,7 +17,8 @@ RUN set -ex; \
     CGO_ENABLED=0 GOOS=linux GOARCH=${TARGETARCH} go build -o /opt/derper -ldflags="\
       -X tailscale.com/version.longStamp=$VERSION_LONG \
       -X tailscale.com/version.shortStamp=$VERSION_SHORT \
-      -X tailscale.com/version.gitCommitStamp=$VERSION_GIT_HASH" -ldflags "-s -w"  cmd/derper/*.go
+      -X tailscale.com/version.gitCommitStamp=$VERSION_GIT_HASH \
+      -s -w" ./cmd/derper
 
 FROM alpine
 
