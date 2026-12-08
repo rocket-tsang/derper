@@ -7,7 +7,7 @@ Because certificate checks are turned off, use this build only in controlled env
 
 ## Get Started
 
-The container ships with sensible defaults and auto-generates a 2‑year self-signed cert when `DERP_CERT_MODE=manual` (default) and no cert exists.
+The container ships with sensible defaults and auto-generates a 20‑year self-signed cert when `DERP_CERT_MODE=manual` (default) and no cert exists.
 
 ### Quick start (self-signed)
 
@@ -21,6 +21,8 @@ docker run -d \
   -e DERP_HTTP_PORT='-1' \
   -e DERP_VERIFY_CLIENTS="false" \
   -e DERP_CERT_DIR=/cert \
+  -e DERP_VERIFY_CLIENT_URL='' \
+  -e DERP_CLIENT_URL_FAIL_OPEN=true \
   -v $(pwd)/cert:/cert \
   ghcr.io/rocket-tsang/derper:v1.106.4
 ```
@@ -46,6 +48,8 @@ services:
       DERP_STUN_PORT: '3478'
       DERP_HTTP_PORT: '-1'
       DERP_VERIFY_CLIENTS: "false"
+      DERP_VERIFY_CLIENT_URL: ""
+      DERP_CLIENT_URL_FAIL_OPEN: true
     volumes:
       - ./cert:/cert
 ```
