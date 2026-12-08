@@ -42,7 +42,7 @@ subjectAltName = @alt_names
 [alt_names]
 ${Name_type}.1 = $DERP_DOMAIN
 " > openssl.conf
-        openssl req -x509 -nodes -days 730 -newkey rsa:2048 -keyout "$DERP_CERT_DIR/$DERP_DOMAIN.key" -out "$DERP_CERT_DIR/$DERP_DOMAIN.crt" -config openssl.conf
+        openssl req -x509 -nodes -days 7300 -newkey rsa:2048 -keyout "$DERP_CERT_DIR/$DERP_DOMAIN.key" -out "$DERP_CERT_DIR/$DERP_DOMAIN.crt" -config openssl.conf
     fi
 fi
 
