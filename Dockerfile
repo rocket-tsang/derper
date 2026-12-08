@@ -34,6 +34,7 @@ ENV DERP_STUN_PORT 3478
 ENV DERP_HTTP_PORT -1
 ENV DERP_VERIFY_CLIENTS true
 ENV DERP_VERIFY_CLIENT_URL ""
+ENV DERP_CLIENT_URL_FAIL_OPEN false
 
 RUN set -eux; \
     sed -i 's/dl-cdn.alpinelinux.org/mirrors.aliyun.com/g' /etc/apk/repositories; \
@@ -53,4 +54,5 @@ CMD exec derper --hostname=$DERP_DOMAIN \
   --stun-port=$DERP_STUN_PORT \
   --http-port=$DERP_HTTP_PORT \
   --verify-clients=$DERP_VERIFY_CLIENTS \
-  --verify-client-url=$DERP_VERIFY_CLIENT_URL
+  --verify-client-url=$DERP_VERIFY_CLIENT_URL \
+  --client-url-fail-open=$DERP_CLIENT_URL_FAIL_OPEN
