@@ -14,15 +14,15 @@ The container ships with sensible defaults and auto-generates a 20‑year self-s
 ```bash
 docker run -d \
   --name derper \
-  -p 12345:12345/tcp -p 3478:3478/udp \
+  -p 8443:443/tcp -p 3478:3478/udp \
   -e DERP_DOMAIN=derp.example.com \
-  -e DERP_ADDR=':12345' \
+  -e DERP_ADDR=':443' \
   -e DERP_STUN_PORT='3478' \
   -e DERP_HTTP_PORT='-1' \
   -e DERP_VERIFY_CLIENTS="false" \
   -e DERP_CERT_DIR=/cert \
   -e DERP_VERIFY_CLIENT_URL='' \
-  -e DERP_CLIENT_URL_FAIL_OPEN=true \
+  -e DERP_VERIFY_CLIENT_URL_FAIL_OPEN=false \
   -v $(pwd)/cert:/cert \
   ghcr.io/rocket-tsang/derper:v1.106.4
 ```
@@ -38,18 +38,18 @@ services:
     image: ghcr.io/rocket-tsang/derper:v1.106.4
     container_name: derper
     ports:
-      - "12345:12345/tcp"
+      - "8443:443/tcp"
       - "3478:3478/udp"
     environment:
       DERP_DOMAIN: derp.example.com
       DERP_CERT_MODE: manual
       DERP_CERT_DIR: /cert
-      DERP_ADDR: ':12345'
+      DERP_ADDR: ':443'
       DERP_STUN_PORT: '3478'
       DERP_HTTP_PORT: '-1'
       DERP_VERIFY_CLIENTS: "false"
       DERP_VERIFY_CLIENT_URL: ""
-      DERP_CLIENT_URL_FAIL_OPEN: true
+      DERP_VERIFY_CLIENT_URL_FAIL_OPEN: false
     volumes:
       - ./cert:/cert
 ```
@@ -61,11 +61,12 @@ Environment variables worth adjusting (image defaults in parentheses):
 - `DERP_DOMAIN` (no default): hostname DERP advertises; must match what clients dial.
 - `DERP_CERT_DIR` (`/app/certs`): path for `*.crt`/`*.key`; example uses `/cert` with a bind mount.
 - `DERP_CERT_MODE` (`manual`): reads from `DERP_CERT_DIR`; auto-generates self-signed certs when missing.
-- `DERP_ADDR` (`:443`): DERP listen address; example binds `:12345` so publish `-p 12345:12345/tcp`.
+- `DERP_ADDR` (`:443`): DERP listen address; example binds `:8443` so publish `-p 8443:443/tcp`.
 - `DERP_STUN` (`true`) / `DERP_STUN_PORT` (`3478`): enable/port for STUN; disable by setting `DERP_STUN=false`.
 - `DERP_HTTP_PORT` (`-1`): keeps the HTTP debug port off; set to a port to enable.
 - `DERP_VERIFY_CLIENTS` (`true` or `false`): keep TLS client verification on for DERP peers.
 - `DERP_VERIFY_CLIENT_URL` (empty): optional URL to fetch verification keys.
+- `DERP_VERIFY_CLIENT_URL_FAIL_OPEN` (`false`): if `DERP_VERIFY_CLIENT_URL` is set, allow DERP to start even if the URL is unreachable.
 
 ## Notes
 
