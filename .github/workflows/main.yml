@@ -2,8 +2,6 @@ name: Build and push derper Docker image
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "11 0 * * *"
 
 permissions:
   actions: write
